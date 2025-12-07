@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tux Paint & Tux Typing Quiz - 34 Questions</title>
+    <style>
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.8; }
+            25% { transform: translate(20px, -15px) rotate(5deg); opacity: 1; }
+            50% { transform: translate(0, 0) rotate(-5deg); opacity: 0.8; }
+            75% { transform: translate(-20px, 15px) rotate(5deg); opacity: 1; }
+            100% { transform: translate(0, 0) rotate(0deg); opacity: 0.8; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2ecc71, #3498db); /* Colorful Theme: Green/Blue */
+            color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 900px;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #e74c3c;
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .question-box {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            background-color: #ecf0f1;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-box p {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            display: block;
+            margin: 8px 0;
+            padding: 10px;
+            background-color: #f8f9fb;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .option-label:hover {
+            background-color: #dbe4ee;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #3498db;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            background-color: #9b59b6; /* Purple for Submit */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #8e44ad;
+        }
+
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f1c40f;
+            color: #2c3e50;
+            font-weight: bold;
+            text-align: center;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding: 10px;
+            border-left: 5px solid #1abc9c; /* Teal */
+            background-color: #e8f8f5;
+            font-size: 0.9em;
+            color: #16a085;
+            border-radius: 5px;
+        }
+
+        .floating-element { /* Floating Object */
+            font-size: 50px;
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            animation: float 10s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .floating-element.two {
+            top: 80%;
+            left: 90%;
+            animation: float 12s reverse ease-in-out infinite;
+        }
+
+        .floating-element.three {
+            top: 50%;
+            left: 20%;
+            animation: float 8s ease-in-out infinite 2s;
+        }
+
+        .correct-answer {
+            background-color: #d5f5e3; /* Light Green */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-element">🐧</div>
+    <div class="floating-element two">🎨</div>
+    <div class="floating-element three">⌨️</div>
+
+    <div class="quiz-container">
+        <h1>Lesson 1: Tux Paint & Tux Typing Interactive Quiz 🖍️</h1>
+        <h2>34 Questions - Multiple Choice, True/False, and Short Answer</h2>
+        <form id="quiz-form"></form>
+        <button id="submit-button" onclick="submitQuiz()">Submit Quiz / පිළිතුරු යොමු කරන්න</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const questions = [
+            // --- TUX PAINT (17 Questions) ---
+
+            // MC - Interface & Basics (Q1-4)
+            { question: "1. Tux Paint හි වර්ණ තෝරා ගැනීමට ඇති ස්ථානය කුමක්ද? (Where is the color palette located in Tux Paint?)", options: ["ඉහළින් (Top)", "පහළින් (Bottom)", "දකුණේ (Right)", "වමේ (Left)"], answer: "පහළින් (Bottom)", type: "mc", explanation: "වර්ණ පුවරුව **පහළින් (Bottom)** පිහිටා ඇත." },
+            { question: "2. Tux Paint වල උපකාරක පෙන්ගුයින් (Help Penguin) පිහිටා ඇත්තේ කොහේද? (Where is the Help Penguin located?)", options: ["වමේ (Left)", "දකුණේ (Right)", "පහළ මැද (Bottom Center)", "ඉහළ මැද (Top Center)"], answer: "පහළ මැද (Bottom Center)", type: "mc", explanation: "උපකාරක පෙන්ගුයින් අතුරුමුහුණතේ **පහළ මැද (Bottom Center)** පිහිටා ඇත." },
+            { question: "3. පින්තූරයක් සුරැකීමට (Save) භාවිතා කරන මෙවලම කුමක්ද? (Which tool is used to Save a drawing?)", options: ["New", "Open", "Save", "Print"], answer: "Save", type: "mc", explanation: "පින්තූර සුරැකීමට **Save** මෙවලම භාවිතා වේ." },
+            { question: "4. ඇඳීමක අවසන් ක්‍රියාවලිය ඉවත් කිරීමට භාවිතා කරන මෙවලම කුමක්ද? (Which tool is used to remove the last action in a drawing?)", options: ["Redo", "Eraser", "Undo", "Magic"], answer: "Undo", type: "mc", explanation: "අවසන් ක්‍රියාවලිය ඉවත් කිරීමට **Undo** මෙවලම භාවිතා වේ." },
+
+            // MC - Tools & Functions (Q5-9)
+            { question: "5. යතුරුපුවරුව භාවිතයෙන් අකුරු ඇතුල් කිරීමට ඇති මෙවලම කුමක්ද? (Which tool is used to input text using the keyboard?)", options: ["Paint", "Stamp", "Text", "Line"], answer: "Text", type: "mc", explanation: "යතුරුපුවරුවෙන් ලිවීමට **Text** මෙවලම භාවිතා වේ." },
+            { question: "6. සූදානම් කළ පින්තූර (Stamps) එකතු කිරීමට භාවිතා කරන මෙවලම කුමක්ද? (Which tool is used to add pre-made pictures/stamps?)", options: ["Brush", "Stamp", "Shape", "Fill"], answer: "Stamp", type: "mc", explanation: "සූදානම් කළ පින්තූර ඇතුල් කිරීමට **Stamp** මෙවලම භාවිතා වේ." },
+            { question: "7. 'Magic' මෙවලමට ඇතුළත් වන විකල්පයක් නම් කරන්න. (Name an option included in the 'Magic' tool.)", options: ["Fill bucket", "Straight Line", "Rainbow", "Redo"], answer: "Rainbow", type: "mc", explanation: "**Rainbow** (දේදුන්න) යනු Magic මෙවලමේ විශේෂ ප්‍රයෝගයකි." },
+            { question: "8. යම් ප්‍රදේශයක් ඉක්මනින් වර්ණ ගැන්වීමට භාවිතා කරන මෙවලම කුමක්ද? (Which tool is used to quickly color an area?)", options: ["Brush", "Fill", "Line", "Eraser"], answer: "Fill", type: "mc", explanation: "වසා ඇති ප්‍රදේශයක් වර්ණයෙන් පුරවන්නේ **Fill** මෙවලමෙනි." },
+            { question: "9. විවිධ ඝනකම් වලින් යුත් රේඛා ඇඳීමට භාවිතා කරන මෙවලම කුමක්ද? (Which tool is used to draw lines of various thicknesses?)", options: ["Paint", "Shape", "Line", "Stamp"], answer: "Line", type: "mc", explanation: "විවිධ ඝනකම් ඇති රේඛා ඇඳීමට **Line** මෙවලම භාවිතා වේ." },
+
+            // SA - Short Answer (Q10-12)
+            { question: "10. Tux Paint හිදී චිත්‍ර ඇඳීමට භාවිතා කරන මූලික මෙවලම කුමක්ද? (Name the primary tool used for freehand drawing in Tux Paint. (English, single word))", answer: "Paint", type: "sa", explanation: "**Paint** මෙවලම නොමිලේ අතින් ඇඳීම සඳහා භාවිතා කරයි. (The Paint tool is used for freehand drawing.)" },
+            { question: "11. ඇඳීමේදී වර්ණ නිවැරදි කිරීම සඳහා භාවිතා කරන මෙවලම කුමක්ද? (Which tool is used to correct colors by removing part of the drawing? (English, single word))", answer: "Eraser", type: "sa", explanation: "**Eraser** (මකනය) භාවිතයෙන් චිත්‍රයේ කොටස් මකා දැමිය හැකියි." },
+            { question: "12. Tux Paint හිදී නිතිපතා හැඩ (Shapes) ඇඳීමට ඇති මෙවලම කුමක්ද? (Which tool is used to draw geometric shapes in Tux Paint? (English, single word))", answer: "Shape", type: "sa", explanation: "**Shape** මෙවලම භාවිතයෙන් ත්‍රිකෝණ, චතුරස්‍ර වැනි හැඩ ඇඳිය හැක." },
+
+            // TF - True/False (Q13-17)
+            { question: "13. Tux Paint යනු මිලදී ගත යුතු (Paid) වැඩසටහනකි. (Tux Paint is a paid program.)", options: ["True", "False"], answer: "False", type: "tf", explanation: "Tux Paint යනු ළමුන් සඳහා වන **නොමිලේ** වැඩසටහනකි. (Tux Paint is a free program.)" },
+            { question: "14. Tux Paint හිදී ඔබට ශබ්ද ප්‍රයෝග (Sound effects) ඇසීමට නොහැක. (You cannot hear sound effects in Tux Paint.)", options: ["True", "False"], answer: "False", type: "tf", explanation: "Tux Paint භාවිත කරන විට ශබ්ද ප්‍රයෝග (Sound effects) ඇසීමට පුළුවන." },
+            { question: "15. 'Kaleidoscope' යනු 'Magic' මෙවලමේ කොටසකි. ('Kaleidoscope' is part of the 'Magic' tool.)", options: ["True", "False"], answer: "True", type: "tf", explanation: "**Kaleidoscope** යනු Magic මෙවලමෙහි ඇති විශේෂ ඇඳීමේ විකල්පයකි." },
+            { question: "16. Tux Paint හි ඇඳ ඇති සියලුම රූප මුද්‍රණය කළ නොහැක. (All pictures drawn in Tux Paint cannot be printed.)", options: ["True", "False"], answer: "False", type: "tf", explanation: "ඇඳ ඇති පින්තූර මුද්‍රණය කිරීමට **Print** මෙවලම භාවිතා කළ හැක." },
+            { question: "17. 'Stamps' මෙවලම භාවිතයෙන් ඔබටම නව පින්තූර නිර්මාණය කළ හැකිය. (You can create new pictures yourself using the 'Stamps' tool.)", options: ["True", "False"], answer: "False", type: "tf", explanation: "Stamp යනු **සූදානම් කළ** රූප මිස අලුතින් නිර්මාණය කරන රූප නොවේ." },
+
+            // --- TUX TYPING & EDUCATIONAL GAMES (17 Questions) ---
+
+            // MC - Tux Typing Games (Q18-22)
+            { question: "18. වැටෙන වල්ගා තරු (Comets) මත ඇති වචන ටයිප් කළ යුතු Tux Typing ක්‍රීඩාව කුමක්ද? (Which Tux Typing game requires you to type words on falling comets?)", options: ["Fish Cascade", "Comet Zap", "Starfall", "Typing Race"], answer: "Comet Zap", type: "mc", explanation: "**Comet Zap** ක්‍රීඩාවේදී වල්ගා තරු වලට පහර දීමට වචන ටයිප් කළ යුතුය." },
+            { question: "19. Tux Typing හිදී මූලික වශයෙන් වැඩිදියුණු කරන කුසලතාව කුමක්ද? (What is the primary skill improved by Tux Typing?)", options: ["නිර්මාණශීලී බව (Creativity)", "ටයිප් කිරීමේ වේගය සහ නිරවද්‍යතාව (Typing speed and accuracy)", "ගණිතමය කුසලතා (Math skills)", "කියවීමේ අවබෝධය (Reading comprehension)"], answer: "ටයිප් කිරීමේ වේගය සහ නිරවද්‍යතාව (Typing speed and accuracy)", type: "mc", explanation: "Tux Typing මඟින් **ටයිප් කිරීමේ වේගය සහ නිරවද්‍යතාව** වැඩිදියුණු කරයි." },
+            { question: "20. Tux Typing ක්‍රීඩාවේ දුෂ්කරතා මට්ටම් කීයක් තිබේද? (How many difficulty levels are there in Tux Typing?)", options: ["1", "2", "3", "4"], answer: "3", type: "mc", explanation: "Tux Typing සතුව **3** මට්ටම් ඇත: පහසු, මධ්‍යම, සහ අපහසු." },
+            { question: "21. 'Fish Cascade' ක්‍රීඩාවේදී මාළුන් ආහාරයට ගැනීමට පෙර ඔබ කළ යුත්තේ කුමක්ද? (What must you do before the fish eat the food in 'Fish Cascade'?)", options: ["මාළුන් ඇල්ලීම (Catch the fish)", "තිරය මත ක්ලික් කිරීම (Click on the screen)", "මාළු මත ඇති අකුරු ටයිප් කිරීම (Type the letters on the fish)", "මවුස් එක එහා මෙහා කිරීම (Move the mouse)"], answer: "මාළු මත ඇති අකුරු ටයිප් කිරීම (Type the letters on the fish)", type: "mc", explanation: "ඔබ **මාළු මත ඇති අකුරු ටයිප්** කිරීමෙන් මාළුන් ආහාරයට ගැනීම වළක්වා ගත යුතුය." },
+            { question: "22. Tux Typing ක්‍රීඩාවේදී වඩාත්ම සරල මට්ටම කුමක්ද? (What is the simplest level in the Tux Typing game?)", options: ["Hard", "Medium", "Easy", "Expert"], answer: "Easy", type: "mc", explanation: "**Easy** මට්ටම ආරම්භක අයට සුදුසු වේ." },
+
+            // TF - Game Mechanics & Scoring (Q23-27)
+            { question: "23. Tux Typing ක්‍රීඩාවේදී ලකුණු වැඩි කර ගැනීමට ඉක්මනින් හා වැරදි නොමැතිව ටයිප් කළ යුතුය. (In Tux Typing, you must type fast and without mistakes to score higher.)", options: ["True", "False"], answer: "True", type: "tf", explanation: "වේගයෙන් හා නිවැරදිව ටයිප් කිරීම ලකුණු වැඩි කර ගැනීමට උපකාරී වේ." },
+            { question: "24. Tux Typing හි 'Starfall' ක්‍රීඩාව වචන ටයිප් කිරීමේ පුහුණුවට වඩා අංක ටයිප් කිරීම කෙරෙහි අවධානය යොමු කරයි. ('Starfall' game focuses on number typing rather than word typing practice.)", options: ["True", "False"], answer: "False", type: "tf", explanation: "බොහෝ Tux Typing ක්‍රීඩා **වචන/අකුරු** ටයිප් කිරීම කෙරෙහි අවධානය යොමු කරයි." },
+            { question: "25. ඔබ අකුරක් වැරදි ලෙස ටයිප් කළහොත්, ඔබට ලකුණු අහිමි වේ. (If you type a letter incorrectly, you lose points.)", options: ["True", "False"], answer: "True", type: "tf", explanation: "වැරදි ටයිප් කිරීම ලකුණු අඩුවීමට හේතු වේ." },
+            { question: "26. Tux Paint සහ Tux Typing යන දෙකම පෙන්ගුයින් (Penguin) චරිතය භාවිතා කරයි. (Both Tux Paint and Tux Typing use the Penguin character.)", options: ["True", "False"], answer: "True", type: "tf", explanation: "මෙම වැඩසටහන් දෙකම **Tux** නම් පෙන්ගුයින් චරිතය භාවිතා කරයි." },
+            { question: "27. Tux Paint පින්තූර සුරැකීමේදී ස්වයංක්‍රීයව (Automatically) දිනය සහ වේලාව ඇතුළත් කරයි. (Tux Paint automatically includes the date and time when saving pictures.)", options: ["True", "False"], answer: "False", type: "tf", explanation: "Tux Paint විසින් ස්වයංක්‍රීයව ගොනු නම් සෑදුවද, එය සාමාන්‍යයෙන් දිනයට වඩා සිඟිති රූපය (Thumbnail) මත පදනම් වේ." },
+
+            // SA - Benefits & Safety (Q28-31)
+            { question: "28. අධ්‍යාපනික ක්‍රීඩා ක්‍රීඩා කිරීමෙන් දියුණු වන එක් මානසික කුසලතාවක් නම් කරන්න. (Name one mental skill improved by playing educational games. (English, single word))", answer: "Memory", type: "sa", explanation: "අධ්‍යාපනික ක්‍රීඩා මඟින් **Memory** (මතකය), වේගය සහ විශ්වාසය වැඩි දියුණු කරයි. (Accepts: Memory, Speed, Confidence)" },
+            { question: "29. පරිගණක ක්‍රීඩා කිරීමේදී ගත යුතු එක් ආරක්ෂිත පුරුද්දක් සඳහන් කරන්න. (Mention one safe practice when playing computer games. (English, single word))", answer: "Breaks", type: "sa", explanation: "ක්‍රීඩා කරන විට නිතිපතා **Breaks** (විවේක) ගැනීම ආරක්ෂිත පුරුද්දකි. (Accepts: Breaks)" },
+            { question: "30. අධ්‍යාපනික ක්‍රීඩා කිරීමෙන් වැඩිවන එක් හැඟීමක් නම් කරන්න. (Name one feeling or quality increased by playing educational games. (English, single word))", answer: "Confidence", type: "sa", explanation: "සාර්ථකත්වය තුළින් **Confidence** (විශ්වාසය) වැඩි කරයි. (Accepts: Confidence)" },
+            { question: "31. Tux Paint හි චිත්‍ර ඇඳීම සඳහා ඇති පසුබිම හඳුන්වන්නේ කුමක්ද? (What is the drawing area in Tux Paint called? (English, single word))", answer: "Canvas", type: "sa", explanation: "චිත්‍ර ඇඳීමේ ප්‍රධාන ප්‍රදේශය **Canvas** ලෙස හැඳින්වේ." },
+
+            // MC - Benefits & Safety (Q32-34)
+            { question: "32. පරිගණක ක්‍රීඩා කිරීමේදී දීර්ඝ කාලයක් එක දිගට ක්‍රීඩා කිරීමෙන් සිදුවන අයහපත් බලපෑමක් කුමක්ද? (What is a negative impact of playing computer games for a long time continuously?)", options: ["ඇස් වෙහෙසට පත්වීම (Eye strain)", "ටයිප් කිරීමේ වේගය වැඩි වීම (Increased typing speed)", "මතකය වැඩි දියුණු වීම (Improved memory)", "විශ්වාසය වැඩි වීම (Increased confidence)"], answer: "ඇස් වෙහෙසට පත්වීම (Eye strain)", type: "mc", explanation: "දිගු වේලාවක් ක්‍රීඩා කිරීමෙන් ඇස් වෙහෙසට පත් විය හැකිය." },
+            { question: "33. යතුරුපුවරුව සහ මූසිකය නිවැරදිව භාවිතා කිරීමේ කුසලතාව වර්ධනය වන්නේ කෙසේද? (How is the skill of using the keyboard and mouse correctly developed?)", options: ["ක්‍රීඩා කිරීමෙන් තොරව (Without playing games)", "නිතිපතා පුහුණුවෙන් (Through regular practice)", "පින්තූර බැලීමෙන් (By looking at pictures)", "නිදාගැනීමෙන් (By sleeping)"], answer: "නිතිපතා පුහුණුවෙන් (Through regular practice)", type: "mc", explanation: "ඕනෑම කුසලතාවක් වර්ධනය වන්නේ **නිතිපතා පුහුණුවෙන්**." },
+            { question: "34. Tux Paint හි 'New' මෙවලමෙහි ප්‍රයෝජනය කුමක්ද? (What is the use of the 'New' tool in Tux Paint?)", options: ["පින්තූරයක් සුරැකීම (Save a picture)", "නව කැන්වසයක් ආරම්භ කිරීම (Start a new canvas)", "ඇඳීමක් විවෘත කිරීම (Open a drawing)", "චිත්‍රයක් මුද්‍රණය කිරීම (Print a drawing)"], answer: "නව කැන්වසයක් ආරම්භ කිරීම (Start a new canvas)", type: "mc", explanation: "**New** මෙවලම නව හිස් චිත්‍රයක් ඇඳීම ආරම්භ කිරීමට භාවිතා කරයි." },
+
+        ];
+
+        const quizForm = document.getElementById('quiz-form');
+        const resultsDiv = document.getElementById('results');
+
+        function displayQuestions() {
+            questions.forEach((q, index) => {
+                const questionBox = document.createElement('div');
+                questionBox.className = 'question-box';
+                questionBox.innerHTML = `<p>${index + 1}. ${q.question}</p>`;
+
+                if (q.type === 'mc' || q.type === 'tf') {
+                    // Render Radio Buttons for MC/TF
+                    q.options.forEach(option => {
+                        const optionId = `q${index}_${option.replace(/\s/g, '_')}`;
+                        const label = document.createElement('label');
+                        label.className = 'option-label';
+                        label.htmlFor = optionId;
+                        label.innerHTML = `
+                            <input type="radio" id="${optionId}" name="question${index}" value="${option}">
+                            ${option}
+                        `;
+                        questionBox.appendChild(label);
+                    });
+                } else if (q.type === 'sa') {
+                    // Render Text Input for Short Answer
+                    const input = document.createElement('input');
+                    input.type = 'text';
+                    input.id = `q${index}_sa`;
+                    input.name = `question${index}`;
+                    input.placeholder = `Type your answer here (e.g., ${q.answer.split('(')[0].trim()})`;
+                    input.style.padding = '10px';
+                    input.style.width = '95%';
+                    input.style.borderRadius = '5px';
+                    input.style.border = '1px solid #ccc';
+                    input.style.marginTop = '5px';
+                    questionBox.appendChild(input);
+                }
+
+                quizForm.appendChild(questionBox);
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            resultsDiv.innerHTML = '';
+            resultsDiv.style.display = 'block';
+
+            questions.forEach((q, index) => {
+                const questionName = `question${index}`;
+                const questionBox = document.querySelector(`.question-box:nth-child(${index + 1})`);
+                
+                // Clear previous feedback
+                const existingExplanation = questionBox.querySelector('.explanation');
+                if (existingExplanation) {
+                    existingExplanation.remove();
+                }
+                const labels = questionBox.querySelectorAll('.option-label');
+                labels.forEach(label => label.classList.remove('correct-answer'));
+
+                const explanationDiv = document.createElement('div');
+                explanationDiv.className = 'explanation';
+
+                // Logic for checking the answer based on type
+                let isCorrect = false;
+                let userAnswer = null;
+                const expectedAnswer = q.answer.toLowerCase().split('(')[0].trim(); // Use only the first word/phrase before '('
+
+                if (q.type === 'mc' || q.type === 'tf') {
+                    const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                    if (selectedOption) {
+                        userAnswer = selectedOption.value;
+                        isCorrect = (userAnswer === q.answer);
+                    }
+                    
+                    // Highlight the correct answer
+                    labels.forEach(label => {
+                        if (label.textContent.trim() === q.answer) {
+                            label.classList.add('correct-answer');
+                        }
+                    });
+
+                } else if (q.type === 'sa') {
+                    const saInput = document.querySelector(`input[name="${questionName}"]`);
+                    if (saInput) {
+                        userAnswer = saInput.value.trim();
+                        const cleanedUserAnswer = userAnswer.toLowerCase().replace(/\s/g, '');
+                        const cleanedExpectedAnswer = expectedAnswer.toLowerCase().replace(/\s/g, '');
+                        
+                        // Simple robust checking for Short Answer
+                        isCorrect = (cleanedUserAnswer === cleanedExpectedAnswer);
+                        
+                        // Check for common SA synonyms for flexibility (e.g. 'paint' or 'brush')
+                        if (!isCorrect && q.answer.includes(',')) {
+                            const possibleAnswers = q.answer.toLowerCase().split(',').map(a => a.trim().replace(/\s/g, ''));
+                            isCorrect = possibleAnswers.includes(cleanedUserAnswer);
+                        }
+
+                        // Prevent input from being changed after submission
+                        saInput.disabled = true;
+                    }
+                }
+
+                // Scoring and feedback generation
+                if (isCorrect) {
+                    score++;
+                    questionBox.style.border = '2px solid #1abc9c'; /* Teal border for correct */
+                    explanationDiv.innerHTML = `**✅ Correct!** ${q.explanation}`;
+                } else {
+                    questionBox.style.border = '2px solid #e74c3c'; /* Red border for incorrect */
+                    const userFeedback = userAnswer ? `Your Answer: **${userAnswer}**.` : 'No answer submitted.';
+                    explanationDiv.innerHTML = `**❌ Incorrect.** ${userFeedback} The correct answer is **${q.answer}**. ${q.explanation}`;
+                }
+
+                // Append explanation
+                questionBox.appendChild(explanationDiv);
+            });
+
+            // Display final score
+            resultsDiv.innerHTML = `
+                <h2>Quiz Complete! 🎉</h2>
+                <p>Your Score: **${score} out of ${questions.length}**</p>
+                <p>ඔබේ ලකුණු: **${score} / ${questions.length}**</p>
+            `;
+            
+            // Scroll to the results
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            
+            // Disable the submit button after submitting
+            document.getElementById('submit-button').disabled = true;
+        }
+
+        // Initialize the quiz when the page loads
+        document.addEventListener('DOMContentLoaded', displayQuestions);
+    </script>
+</body>
+</html>
